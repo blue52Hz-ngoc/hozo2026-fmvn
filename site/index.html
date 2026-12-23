@@ -90,7 +90,7 @@ select.field option{color:#222;font-weight:500}
 .toast{position:fixed;left:50%;top:14px;z-index:40;transform:translate(-50%,-20px);width:max-content;max-width:min(92vw,calc(var(--u)*960));background:#fff;color:var(--deep);border-radius:calc(var(--u)*26);padding:calc(var(--u)*24) calc(var(--u)*40);font-weight:700;font-size:max(13px,calc(var(--u)*34));line-height:1.3;text-align:center;box-shadow:0 calc(var(--u)*12) calc(var(--u)*40) rgba(40,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .powered{height:26px;display:flex;align-items:center;justify-content:center;font:500 max(10.5px,calc(var(--u)*27))/1 Barlow,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.12)}
-.powered b{font-weight:700;color:#fff;margin-left:.35em}
+.powered a{font-weight:700;color:#fff;margin-left:.35em;padding:7px 0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
 .demo{position:fixed;left:8px;bottom:34px;z-index:50;background:#ffd400;color:#3a2a00;font:700 11px/1 Barlow,Arial,sans-serif;padding:6px 8px;border-radius:6px;letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){.imgbtn{animation:none}}
 </style>
@@ -149,7 +149,7 @@ select.field option{color:#222;font-weight:500}
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
-<footer class="powered">Powered by <b>Focus Media Vietnam</b></footer>
+<footer class="powered">Powered by <a href="https://focusmedia.vn/nfc-mini-app" target="_blank" rel="noopener">Focus Media Vietnam</a></footer>
 </div>
 
 <script src="config.js"></script>
