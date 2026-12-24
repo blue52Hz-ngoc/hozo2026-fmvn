@@ -159,7 +159,9 @@ select.field option{color:#222;font-weight:500}
   var CFG = window.HOZO_CONFIG || {};
   var API = String(CFG.API_URL || '').trim();
   var DEMO = !API;
-  var STORE = 'hozo2026:v1';
+  // Tăng số phiên bản (v2 -> v3...) khi cần cho MỌI thiết bị quay lại từ đầu, ví dụ sau khi đổi vòng quay hoặc reset Sheet.
+  var STORE = 'hozo2026:v2';
+  try { localStorage.removeItem('hozo2026:v1'); } catch (e) {}   // bỏ kết quả của vòng quay cũ (bản 10 ô)
   var $ = function (id) { return document.getElementById(id); };
 
   // 34 tỉnh/thành - phải trùng với danh sách PROVINCES trong Code.gs
