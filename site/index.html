@@ -9,7 +9,7 @@
 <meta property="og:title" content="HOZO 2026 - Gửi tim cho thành phố">
 <meta property="og:description" content="Gửi trao nhịp yêu, nhận ngàn niềm vui. Xoay vòng may mắn, rinh quà Hò Zô.">
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" href="assets/p1.webp">
+<link rel="preload" as="image" href="assets/p1.webp?v=3">
 <style>
 /* Barlow - font của bộ thiết kế (SIL Open Font License) */
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
@@ -30,9 +30,9 @@ html,body{margin:0;min-height:100%;background:#8f0a10;font-family:Barlow,"Helvet
 .stage{position:relative;width:calc(var(--u)*1080);height:calc(var(--u)*1920);overflow:hidden;background:var(--red)}
 .screen{position:absolute;left:0;top:0;right:0;bottom:0;background-size:100% 100%;background-repeat:no-repeat;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .screen.on{opacity:1;visibility:visible;transition:opacity .35s ease}
-#s1{background-image:url(assets/p1.webp)}
-#s2{background-image:url(assets/p2.webp)}
-#s3{background-image:url(assets/p3.webp)}
+#s1{background-image:url(assets/p1.webp?v=3)}
+#s2{background-image:url(assets/p2.webp?v=3)}
+#s3{background-image:url(assets/p3.webp?v=3)}
 .abs{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h))}
 
 /* Nút dùng đúng ảnh cắt từ PSD */
@@ -119,18 +119,18 @@ select.field option{color:#222;font-weight:500}
         <option value="">Chọn tỉnh/thành | Select</option>
       </select>
       <i class="abs caret" style="--x:842;--y:1411;--w:0;--h:0"></i>
-      <button class="abs imgbtn" id="btnSend" type="submit" style="--x:336;--y:1515;--w:409;--h:129" aria-label="Gửi ngay - Send now">
-        <img src="assets/btn-gui.webp" alt="">
+      <button class="abs imgbtn" id="btnSend" type="submit" style="--x:326;--y:1511;--w:429;--h:143" aria-label="Gửi ngay - Send now">
+        <img src="assets/btn-gui.webp?v=3" alt="">
       </button>
     </form>
   </section>
 
   <!-- TRANG 3 (Frame 4): Vòng quay -->
   <section class="screen" id="s3" aria-label="Xoay vòng may mắn">
-    <img class="abs" id="wheel" style="--x:173;--y:897;--w:734;--h:734" src="assets/wheel.webp" alt="Vòng quay may mắn">
-    <img class="abs" id="pointer" style="--x:459;--y:1122;--w:163;--h:210" src="assets/pointer.webp" alt="">
-    <button class="abs imgbtn" id="btnSpin" style="--x:320;--y:739;--w:440;--h:129" aria-label="Quay ngay - Spin now">
-      <img src="assets/btn-quay.webp" alt="">
+    <img class="abs" id="wheel" style="--x:174;--y:850;--w:732;--h:732" src="assets/wheel.webp?v=3" alt="Vòng quay may mắn">
+    <img class="abs" id="pointer" style="--x:459;--y:1073;--w:163;--h:210" src="assets/pointer.webp?v=3" alt="">
+    <button class="abs imgbtn" id="btnSpin" style="--x:310;--y:689;--w:460;--h:143" aria-label="Quay ngay - Spin now">
+      <img src="assets/btn-quay.webp?v=3" alt="">
     </button>
   </section>
 
@@ -170,7 +170,7 @@ select.field option{color:#222;font-weight:500}
     'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'];
 
   // Góc tâm của từng ô trên ảnh vòng quay (độ, theo chiều kim đồng hồ tính từ đỉnh). Kim chỉ lên đỉnh.
-  var ANGLE = { fanzone: 18, khan: 54, non: 90, daydeo: 126, lose: 162, biasaigon: 198, c2: 234, aothun: 270, ntt: 306, miliket: 342 };
+  var ANGLE = { fanzone: 15, khan: 45, non: 75, biasaigon: 105, matcha: 135, lose: 165, c2: 195, dacbiet: 225, daydeo: 255, voucher: 285, aothun: 315, miliket: 345 };
 
   /* ---------- Thu phóng: bản thiết kế 1080x1920 vừa khít màn hình ---------- */
   var lastW = 0, lastH = 0;
@@ -235,8 +235,9 @@ select.field option{color:#222;font-weight:500}
   function demoCall(action) {
     return sleep(500).then(function () {
       if (action === 'register') return { ok: true, code: 'HZ-DEMO-00', row: 0 };
-      var table = [['miliket', 'Quà tặng Miliket', 7], ['c2', 'Quà tặng C2', 7], ['biasaigon', 'Quà tặng Bia Sài Gòn', 7], ['ntt', 'Quà tặng Nhà tài trợ', 5],
-        ['aothun', 'Áo Thun', .2], ['non', 'Nón', .3], ['khan', 'Khăn Bandana', 1], ['daydeo', 'Dây đeo', 2], ['fanzone', 'Vé Fanzone', 10]];
+      var table = [['miliket', 'Mì Miliket', 9], ['c2', 'Nước C2', 7], ['biasaigon', 'Bia Saigon', 7], ['voucher', 'Voucher Phê La', 9],
+        ['dacbiet', 'Quà tặng đặc biệt Phê La', .5], ['matcha', 'Matcha Latte LOF', 16], ['aothun', 'Áo Thun', .2], ['non', 'Nón', .3],
+        ['khan', 'Khăn Bandana', 1], ['daydeo', 'Dây đeo', 3], ['fanzone', 'Vé Fanzone', 12]];
       var m = /[?&]demo=([a-z0-9]+)/.exec(location.search), r = Math.random() * 100, acc = 0;
       for (var i = 0; i < table.length; i++) {
         acc += table[i][2];
@@ -388,7 +389,7 @@ select.field option{color:#222;font-weight:500}
     phase = 'stop';
   }
   // Góc xoay để ô trúng nằm dưới kim, lệch ngẫu nhiên trong lòng ô cho tự nhiên
-  function targetFor(key) { return (360 - (ANGLE[key] != null ? ANGLE[key] : ANGLE.lose) + (Math.random() - .5) * 22 + 360) % 360; }
+  function targetFor(key) { return (360 - (ANGLE[key] != null ? ANGLE[key] : ANGLE.lose) + (Math.random() - .5) * 18 + 360) % 360; }
 
   function enterWheel() {
     go('s3');
@@ -420,7 +421,7 @@ select.field option{color:#222;font-weight:500}
   });
 
   /* ---------- Khởi động ---------- */
-  ['assets/p2.webp', 'assets/p3.webp', 'assets/wheel.webp', 'assets/pointer.webp', 'assets/btn-gui.webp', 'assets/btn-quay.webp'].forEach(function (src) { var im = new Image(); im.src = src; });
+  ['assets/p2.webp?v=3', 'assets/p3.webp?v=3', 'assets/wheel.webp?v=3', 'assets/pointer.webp?v=3', 'assets/btn-gui.webp?v=3', 'assets/btn-quay.webp?v=3'].forEach(function (src) { var im = new Image(); im.src = src; });
   if (DEMO) { var d = document.createElement('div'); d.className = 'demo'; d.textContent = 'DEMO - chưa nối Google Sheet'; document.body.appendChild(d); }
   if (state.code) enterWheel(); else go('s1');
 })();
