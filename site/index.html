@@ -361,6 +361,9 @@ select.field option{color:#222;font-weight:500}
         save(); enterWheel();
       } else if (r && r.code === 'CLOSED') {
         showClosed(r);
+      } else if (r && r.code === 'DUPLICATE') {
+        popup({ tab: 'THÔNG BÁO', tabEn: '| NOTICE', title: 'Thông tin này đã tham gia', sub: 'This person has already joined',
+          how: 'Mỗi người chỉ được quay một lần. Nếu cần hỗ trợ, bạn vui lòng tới quầy HOZO.', howEn: 'One spin per person. Please visit the HOZO booth if you need help.' });
       } else {
         toast('Thông tin chưa hợp lệ, bạn kiểm tra lại nhé | Please check your details');
       }
